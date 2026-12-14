@@ -81,12 +81,24 @@ class Servis extends Model
         static::updated(function (Servis $s) {
             if ($s->wasChanged('status')) {
                 $dari = $s->getOriginal('status');
-                RiwayatStatus::create([
-                    'servis_id'   => $s->id,
-                    'user_id'     => auth()->id(),
-                    'dari_status' => $dari,
-                    'ke_status'   => $s->status,
-                ]);
+                $status = array_keys(self::STATUS);
+                $indeksDari = array_search($dari, $status, true);
+                $indeksKe = array_search($s->status, $status, true);
+                $tahapan = $indeksDari !== false && $indeksKe !== false && $indeksKe > $indeksDari
+                    ? array_slice($status, $indeksDari + 1, $indeksKe - $indeksDari)
+                    : [$s->status];
+                $statusSebelumnya = $dari;
+
+                foreach ($tahapan as $keStatus) {
+                    RiwayatStatus::create([
+                        'servis_id'   => $s->id,
+                        'user_id'     => auth()->id(),
+                        'dari_status' => $statusSebelumnya,
+                        'ke_status'   => $keStatus,
+                    ]);
+                    $statusSebelumnya = $keStatus;
+                }
+
                 AuditLog::catat('ubah_status',
                     "{$s->kode_servis}: " . (self::STATUS[$dari] ?? $dari) . ' → ' . $s->labelStatus());
             }

@@ -204,7 +204,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <header class="top">
   <div class="bar">
     <a class="brand" href="{{ route('home') }}">{!! \App\Support\Ikon::svg('wrench', 22) !!} Bengkel Motor</a>
-    <a class="btn-wa btn-wa-kecil" href="{{ $waUrl }}" target="_blank" rel="noopener" aria-label="Hubungi kami via WhatsApp">@include('partials.ikon-wa', ['u' => 18])<span style="color:white">WhatsApp</span></a>
   </div>
 
   <div class="hero">
@@ -319,10 +318,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     'selesai' => 'Perbaikan selesai. Motor siap Anda ambil di bengkel.',
     'diambil' => 'Motor sudah Anda ambil. Terima kasih sudah servis di sini.',
   ];
-  $idx = array_search($servis->status, $urut);
+  $riwayatTampil = $servis->riwayat->reverse()->unique('ke_status')->take(5)
+    ->sortBy(fn ($r) => array_search($r->ke_status, $urut, true))->values();
+  $statusTampilan = $riwayatTampil->last()?->ke_status ?? $servis->status;
+  $statusTampilanLabel = \App\Models\Servis::STATUS[$statusTampilan] ?? $statusTampilan;
+  $idx = array_search($statusTampilan, $urut, true);
 @endphp
 <section class="hasil" id="hasil">
-  <div class="panel" style="--s: {{ $warna[$servis->status] }}; --i: {{ $idx }}">
+  <div class="panel" style="--s: {{ $warna[$statusTampilan] }}; --i: {{ $idx }}">
     <div class="kepala">
       <h2 class="motor">{{ $servis->merk_motor }}</h2>
       <div class="kepala-kanan">
@@ -331,8 +334,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
     </div>
 
-    <p class="status">{{ $servis->labelStatus() }}</p>
-    <p class="pesan">{{ $pesan[$servis->status] }}</p>
+    <p class="status">{{ $statusTampilanLabel }}</p>
+    <p class="pesan">{{ $pesan[$statusTampilan] }}</p>
 
     <div class="track" aria-hidden="true">
       <div class="road"></div>
@@ -354,7 +357,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="riwayat">
         <h3>Riwayat perbaikan</h3>
         <ol>
-          @foreach($servis->riwayat->reverse() as $r)
+          @foreach($riwayatTampil as $r)
             <li><strong>{{ $r->labelKe() }}</strong><span>{{ $r->created_at->locale('id')->translatedFormat('d M Y, H:i') }}</span></li>
           @endforeach
         </ol>
