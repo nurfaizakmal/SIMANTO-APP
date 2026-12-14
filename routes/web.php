@@ -12,9 +12,14 @@ use App\Http\Controllers\LupaSandiController;
 use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
-if (!file_exists(public_path('storage'))) {
-    @symlink(storage_path('app/public'), public_path('storage'));
-}
+Route::get('/storage/{path}', function ($path) {
+    $file = storage_path('app/public/' . $path);
+    if (!file_exists($file)) {
+        abort(404);
+    }
+    return response()->file($file);
+})->where('path', '.*');
+
 // Publik: cek status perbaikan
 Route::get('/', [StatusController::class, 'index'])->name('home');
 Route::post('/cek', [StatusController::class, 'cek'])->middleware('throttle:10,1')->name('cek');
