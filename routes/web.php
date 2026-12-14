@@ -13,9 +13,9 @@ use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/storage/{path}', function ($path) {
-    $file = storage_path('app/public/' . $path);
+    $file = public_path('uploads/' . $path);
     if (!file_exists($file)) {
-        $file = storage_path('app/public/servis/' . basename($path));
+        $file = public_path('uploads/servis/' . basename($path));
         if (!file_exists($file)) {
             abort(404);
         }
