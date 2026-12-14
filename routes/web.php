@@ -12,7 +12,7 @@ use App\Http\Controllers\LupaSandiController;
 use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/storage/{path}', function ($path) {
+Route::get('/foto-servis/{path}', function ($path) {
     $file = public_path('uploads/' . $path);
     if (!file_exists($file)) {
         $file = public_path('uploads/servis/' . basename($path));
@@ -20,11 +20,8 @@ Route::get('/storage/{path}', function ($path) {
             abort(404);
         }
     }
-
     $mime = mime_content_type($file) ?: 'image/jpeg';
-    return response(file_get_contents($file), 200)
-        ->header('Content-Type', $mime)
-        ->header('Cache-Control', 'public, max-age=86400');
+    return response(file_get_contents($file), 200)->header('Content-Type', $mime);
 })->where('path', '.*');
 
 // Publik: cek status perbaikan
