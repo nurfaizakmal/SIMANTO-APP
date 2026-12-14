@@ -12,6 +12,9 @@ use App\Http\Controllers\LupaSandiController;
 use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
+if (!file_exists(public_path('storage'))) {
+    @symlink(storage_path('app/public'), public_path('storage'));
+}
 // Publik: cek status perbaikan
 Route::get('/', [StatusController::class, 'index'])->name('home');
 Route::post('/cek', [StatusController::class, 'cek'])->middleware('throttle:10,1')->name('cek');

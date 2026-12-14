@@ -8,8 +8,7 @@ use Tests\TestCase;
 
 class ServisRiwayatLoncatanTest extends TestCase
 {
-    use RefreshDatabase;
-
+    use RefreshDatabase; 
     public function test_skipped_statuses_are_recorded_in_the_history(): void
     {
         $servis = Servis::create([
