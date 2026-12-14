@@ -197,7 +197,13 @@ class Servis extends Model
     /** URL foto motor (mengikuti host yang sedang dipakai), atau null bila belum ada foto. */
     public function fotoUrl(): ?string
     {
-        return $this->foto ? url('foto-servis/' . $this->foto) : null;
+        if (!$this->foto) {
+            return null;
+        }
+
+        return str_starts_with($this->foto, 'data:image/')
+            ? $this->foto
+            : url('foto-servis/' . $this->foto);
     }
 
     public function labelStatus(): string

@@ -4,39 +4,36 @@ namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class FotoMotor
 {
     private const SISI_MAKS = 1280;   // piksel, sisi terpanjang
 
-    /**
-     * Simpan foto ke disk "public" dan kembalikan path relatif (mis. servis/abc.jpg).
-     * Foto dibuat ulang sebagai JPEG: data EXIF (termasuk koordinat GPS dari HP) terbuang,
-     * arah foto dikoreksi, dan ukuran dikecilkan agar halaman depan tetap ringan.
-     */
+    /** Simpan foto sebagai Data URL agar tidak bergantung pada disk persisten. */
     public static function simpan(UploadedFile $file): string
     {
         if (function_exists('imagecreatefromstring')) {
             try {
                 $jpeg = self::proses($file->getRealPath(), $file->getMimeType());
                 if ($jpeg !== null) {
-                    $nama = 'servis/' . Str::random(32) . '.jpg';
-                    Storage::disk('public')->put($nama, $jpeg);
-                    return $nama;
+                    return 'data:image/jpeg;base64,' . base64_encode($jpeg);
                 }
             } catch (\Throwable $e) {
                 report($e);
             }
         }
 
-        // Cadangan bila ekstensi GD tidak aktif: simpan apa adanya dengan nama acak.
-        return (string) $file->store('servis', 'public');
+        $isi = file_get_contents($file->getRealPath());
+        if ($isi === false) {
+            throw new \RuntimeException('Foto motor yang diunggah tidak dapat dibaca.');
+        }
+
+        return 'data:' . $file->getMimeType() . ';base64,' . base64_encode($isi);
     }
 
     public static function hapus(?string $path): void
     {
-        if ($path) {
+        if ($path && !str_starts_with($path, 'data:image/')) {
             Storage::disk('public')->delete($path);
         }
     }
