@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Servis;
 use App\Support\FotoMotor;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -127,17 +126,7 @@ class ServisController extends Controller
 
     public function update(Request $request, Servis $servis)
     {
-        $rules = $this->rules($servis);
-
-        // Admin hanya boleh memperbarui status & catatan.
-        // Owner boleh mengubah seluruh data.
-        if ($request->user()->role !== 'owner') {
-            $rules = Arr::only($rules, ['status', 'catatan', 'biaya', 'foto', 'hapus_foto']);
-        }
-
-        // validate() hanya mengembalikan field yang ada di $rules,
-        // jadi field lain yang dikirim paksa akan diabaikan.
-        $data = $request->validate($rules);
+        $data = $request->validate($this->rules($servis));
         $servis->update($this->urusFoto($request, $data, $servis));
 
         return redirect()->route('admin.servis.index')->with('ok', 'Data servis diperbarui.');

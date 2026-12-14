@@ -3,9 +3,9 @@
 @section('judul', 'Daftar Motor Masuk')
 @section('sub', 'Pantau semua motor di bengkel dan status perbaikannya.')
 @section('aksi')
-  @can('kelola-servis')
+  @if(auth()->user()->role === 'admin')
     <a class="btn" href="{{ route('admin.servis.create') }}">{!! \App\Support\Ikon::svg('plus', 17) !!}Motor Masuk</a>
-  @endcan
+  @endif
 @endsection
 @section('content')
 @php
@@ -44,7 +44,15 @@
           <td>
             <div class="sel-motor">
               <span class="thumb">@if($s->fotoUrl())<img src="{{ $s->fotoUrl() }}" alt="Foto {{ $s->merk_motor }}" loading="lazy">@else🏍️@endif</span>
-              <div><b>{{ $s->merk_motor }}</b><small>{{ $s->kode_servis }}</small></div>
+              <div>
+                <b>{{ $s->merk_motor }}</b>
+                <span class="kode-servis">
+                  <small>{{ $s->kode_servis }}</small>
+                  <button class="btn sec sm salin-kode" type="button" data-salin-kode="{{ $s->kode_servis }}" title="Salin kode servis" aria-label="Salin kode servis">
+                    {!! \App\Support\Ikon::svg('clipboard', 14) !!}
+                  </button>
+                </span>
+              </div>
             </div>
           </td>
           <td>{{ $s->nama_pelanggan }}@if($s->no_hp)<span class="sub">{{ $s->no_hp }}</span>@endif</td>
@@ -58,7 +66,7 @@
             <div class="aksi">
               <a class="btn sec sm" href="{{ route('admin.servis.show', $s) }}">Detail</a>
               @can('kelola-servis')
-                <a class="btn sm" href="{{ route('admin.servis.edit', $s) }}">{{ auth()->user()->role === 'owner' ? 'Ubah' : 'Ubah status' }}</a>
+                <a class="btn sm" href="{{ route('admin.servis.edit', $s) }}">Ubah</a>
               @endcan
               @can('hapus-servis')
                 <form method="POST" action="{{ route('admin.servis.destroy', $s) }}" onsubmit="return confirm('Hapus data servis {{ $s->kode_servis }}?')">
@@ -71,7 +79,7 @@
       @empty
         <tr><td colspan="7">
           <div class="kosong-besar">
-            <span class="em">🔎</span>
+            <span class="em">{!! \App\Support\Ikon::svg('search', 36) !!}</span>
             @if($cari || $statusAktif)Tidak ada motor yang cocok dengan pencarian ini.@else Belum ada motor yang tercatat.@endif
           </div>
         </td></tr>

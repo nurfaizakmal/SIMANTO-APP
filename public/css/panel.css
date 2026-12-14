@@ -74,6 +74,8 @@ small.bantu{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
 .sel-motor{display:flex;align-items:center;gap:10px;min-width:150px}
 .sel-motor b{display:block;line-height:1.2}
 .sel-motor small{color:var(--muted);font-size:.78rem}
+.kode-servis{display:flex;align-items:center;gap:6px;margin-top:3px}
+.salin-kode{padding:3px 6px;font-size:.7rem;border-radius:6px}
 .thumb{width:52px;height:40px;border-radius:8px;background:#e6ebef;overflow:hidden;flex:none;display:grid;place-items:center;font-size:1.3rem}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .plat-kecil{display:inline-block;font:600 .8rem var(--body);letter-spacing:.08em;padding:3px 8px;border:2px solid var(--teks);border-radius:5px;background:#fff}

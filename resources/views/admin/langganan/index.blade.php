@@ -31,7 +31,7 @@
       @empty
         <tr><td colspan="6">
           <div class="kosong-besar">
-            <span class="em">⭐</span>
+            <span class="em">{!! \App\Support\Ikon::svg('star', 36) !!}</span>
             @if($cari)Tidak ada langganan yang cocok dengan pencarian ini.
             @else Belum ada motor langganan. Motor otomatis masuk daftar ini setelah datang {{ $batas }} kali dengan plat yang sama.@endif
           </div>

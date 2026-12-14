@@ -31,7 +31,7 @@
           </td>
         </tr>
       @empty
-        <tr><td colspan="5"><div class="kosong-besar"><span class="em">🔑</span>Tidak ada permintaan yang menunggu.</div></td></tr>
+        <tr><td colspan="5"><div class="kosong-besar"><span class="em">{!! \App\Support\Ikon::svg('key', 36) !!}</span>Tidak ada permintaan yang menunggu.</div></td></tr>
       @endforelse
       </tbody>
     </table>

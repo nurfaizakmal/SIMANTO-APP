@@ -2,11 +2,6 @@
 @section('title', 'Ringkasan')
 @section('judul', 'Halo, ' . explode(' ', trim(auth()->user()->name))[0])
 @section('sub', 'Ringkasan motor di bengkel hari ini.')
-@section('aksi')
-  
-    <a class="btn" href="{{ route('admin.servis.create') }}">{!! \App\Support\Ikon::svg('plus', 17) !!}Motor Masuk</a>
-  
-@endsection
 @section('content')
 
   <p class="chip-info" style="margin:0 0 16px">{{ $resetMenunggu }} permintaan reset password menunggu persetujuan Anda.
@@ -134,7 +129,7 @@
       <span class="lencana-langganan">★ {{ $b->jumlah }}x</span>
     </a>
   @empty
-    <div class="kosong-besar"><span class="em">⭐</span>Belum ada motor langganan.</div>
+    <div class="kosong-besar"><span class="em">{!! \App\Support\Ikon::svg('star', 36) !!}</span>Belum ada motor langganan.</div>
   @endforelse
 </div>
 

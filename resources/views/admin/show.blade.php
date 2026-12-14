@@ -5,7 +5,7 @@
 @section('aksi')
   <a class="btn sec" href="{{ route('admin.servis.index') }}">Kembali</a>
   @can('kelola-servis')
-    <a class="btn" href="{{ route('admin.servis.edit', $servis) }}">{{ auth()->user()->role === 'owner' ? 'Ubah' : 'Ubah status' }}</a>
+    <a class="btn" href="{{ route('admin.servis.edit', $servis) }}">Ubah</a>
   @endcan
 @endsection
 @section('content')

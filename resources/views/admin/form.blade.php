@@ -3,29 +3,21 @@
 @section('judul', $servis->exists ? 'Ubah Servis' : 'Catat Motor Masuk')
 @section('sub', $servis->exists ? 'Kode servis ' . $servis->kode_servis : 'Isi data motor yang baru masuk ke bengkel.')
 @section('content')
-@php
-  // Admin yang mengubah data hanya boleh mengubah status, catatan, dan foto.
-  $terkunci = $servis->exists && auth()->user()->role !== 'owner';
-@endphp
 <form class="card" method="POST" enctype="multipart/form-data" action="{{ $servis->exists ? route('admin.servis.update', $servis) : route('admin.servis.store') }}" style="max-width:860px">
   @csrf @if($servis->exists) @method('PUT') @endif
 
-  @if($terkunci)
-    <p class="chip-info" style="margin:0 0 6px">Anda dapat memperbarui status, catatan, dan foto. Data lain hanya bisa diubah oleh owner.</p>
-  @endif
-
   <div class="seksi"><h3>Data pelanggan</h3></div>
   <div class="row">
-    <div><label for="nama_pelanggan">Nama pelanggan</label><input id="nama_pelanggan" name="nama_pelanggan" value="{{ old('nama_pelanggan', $servis->nama_pelanggan) }}" @readonly($terkunci) required></div>
-    <div><label for="no_hp">No. HP</label><input id="no_hp" name="no_hp" value="{{ old('no_hp', $servis->no_hp) }}" @readonly($terkunci)></div>
+    <div><label for="nama_pelanggan">Nama pelanggan</label><input id="nama_pelanggan" name="nama_pelanggan" value="{{ old('nama_pelanggan', $servis->nama_pelanggan) }}" required></div>
+    <div><label for="no_hp">No. HP</label><input id="no_hp" name="no_hp" value="{{ old('no_hp', $servis->no_hp) }}"></div>
   </div>
 
   <div class="seksi"><h3>Data motor</h3></div>
   <div id="galatPlat" class="galat-plat" role="alert" @if(!$errors->has('plat_nomor')) hidden @endif>{{ $errors->first('plat_nomor') }}</div>
   <div class="row">
-    <div><label for="plat_nomor">Plat nomor</label><input id="plat_nomor" name="plat_nomor" class="{{ $errors->has('plat_nomor') ? 'tidak-valid' : '' }}" autocomplete="off" value="{{ old('plat_nomor', $servis->exists ? $servis->plat_nomor : '') }}" @readonly($terkunci) required></div>
-    <div><label for="merk_motor">Merk / tipe motor</label><input id="merk_motor" name="merk_motor" value="{{ old('merk_motor', $servis->merk_motor) }}" @readonly($terkunci) required></div>
-    <div><label for="tanggal_masuk">Tanggal masuk</label><input id="tanggal_masuk" type="date" name="tanggal_masuk" value="{{ old('tanggal_masuk', optional($servis->tanggal_masuk)->format('Y-m-d')) }}" @readonly($terkunci) required></div>
+    <div><label for="plat_nomor">Plat nomor</label><input id="plat_nomor" name="plat_nomor" class="{{ $errors->has('plat_nomor') ? 'tidak-valid' : '' }}" autocomplete="off" value="{{ old('plat_nomor', $servis->exists ? $servis->plat_nomor : '') }}" required></div>
+    <div><label for="merk_motor">Merk / tipe motor</label><input id="merk_motor" name="merk_motor" value="{{ old('merk_motor', $servis->merk_motor) }}" required></div>
+    <div><label for="tanggal_masuk">Tanggal masuk</label><input id="tanggal_masuk" type="date" name="tanggal_masuk" value="{{ old('tanggal_masuk', optional($servis->tanggal_masuk)->format('Y-m-d')) }}" required></div>
   </div>
   <label for="fotoBaru">Foto motor</label>
   <div class="unggah">
@@ -44,7 +36,7 @@
 
   <div class="seksi"><h3>Perbaikan</h3></div>
   <label for="keluhan">Keluhan</label>
-  <textarea id="keluhan" name="keluhan" rows="3" @readonly($terkunci) required>{{ old('keluhan', $servis->keluhan) }}</textarea>
+  <textarea id="keluhan" name="keluhan" rows="3" required>{{ old('keluhan', $servis->keluhan) }}</textarea>
   <div class="row">
     <div>
       <label for="status">Status</label>

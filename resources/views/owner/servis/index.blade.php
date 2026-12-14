@@ -2,11 +2,6 @@
 @section('title', 'Servis')
 @section('judul', 'Daftar Motor Masuk')
 @section('sub', 'Pantau semua motor di bengkel dan status perbaikannya.')
-@section('aksi')
-  
-    <a class="btn" href="{{ route('admin.servis.create') }}">{!! \App\Support\Ikon::svg('plus', 17) !!}Motor Masuk</a>
-  
-@endsection
 @section('content')
 @php
   $statusAktif = request('status');
@@ -71,7 +66,7 @@
       @empty
         <tr><td colspan="7">
           <div class="kosong-besar">
-            <span class="em">🔎</span>
+            <span class="em">{!! \App\Support\Ikon::svg('search', 36) !!}</span>
             @if($cari || $statusAktif)Tidak ada motor yang cocok dengan pencarian ini.@else Belum ada motor yang tercatat.@endif
           </div>
         </td></tr>

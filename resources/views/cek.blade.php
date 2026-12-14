@@ -22,7 +22,7 @@ a{color:inherit}
 /* ---- header + hero ---- */
 .top{color:#fff;background:radial-gradient(70% 90% at 78% 100%,rgba(242,194,27,.17),transparent 62%),var(--aspal)}
 .bar{max-width:1040px;margin:0 auto;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
-.brand{font-family:var(--head);font-weight:700;font-size:1.5rem;letter-spacing:.02em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--head);font-weight:700;font-size:1.5rem;letter-spacing:.02em;text-decoration:none}
 .hero{max-width:1040px;margin:0 auto;padding:1.6rem 1.25rem 0}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:end}
 .teks{padding-bottom:2.4rem}
@@ -203,8 +203,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @endphp
 <header class="top">
   <div class="bar">
-    <a class="brand" href="{{ route('home') }}">🔧 Bengkel Motor</a>
-    <a class="btn-wa btn-wa-kecil" href="{{ $waUrl }}" target="_blank" rel="noopener" aria-label="Hubungi kami via WhatsApp">@include('partials.ikon-wa', ['u' => 18])<span>WhatsApp</span></a>
+    <a class="brand" href="{{ route('home') }}">{!! \App\Support\Ikon::svg('wrench', 22) !!} Bengkel Motor</a>
+    <a class="btn-wa btn-wa-kecil" href="{{ $waUrl }}" target="_blank" rel="noopener" aria-label="Hubungi kami via WhatsApp">@include('partials.ikon-wa', ['u' => 18])<span style="color:white">WhatsApp</span></a>
   </div>
 
   <div class="hero">

@@ -28,7 +28,7 @@
           <td class="nowrap">{{ $l->ip }}</td>
         </tr>
       @empty
-        <tr><td colspan="5"><div class="kosong-besar"><span class="em">📋</span>Belum ada catatan.</div></td></tr>
+        <tr><td colspan="5"><div class="kosong-besar"><span class="em">{!! \App\Support\Ikon::svg('clipboard', 36) !!}</span>Belum ada catatan.</div></td></tr>
       @endforelse
       </tbody>
     </table>

@@ -97,5 +97,84 @@
     var b = t.querySelector('button'); if (b) b.addEventListener('click', tutup);
   });
 </script>
+<script>
+  (function () {
+    function notifikasiSalin(berhasil) {
+      var sebelumnya = document.getElementById('notifikasi-salin-kode');
+      if (sebelumnya) sebelumnya.remove();
+
+      var toast = document.createElement('div');
+      toast.id = 'notifikasi-salin-kode';
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+
+      var pesan = document.createElement('span');
+      pesan.textContent = berhasil ? 'Kode servis berhasil disalin.' : 'Kode servis gagal disalin.';
+      toast.appendChild(pesan);
+
+      var tutup = document.createElement('button');
+      tutup.type = 'button';
+      tutup.setAttribute('aria-label', 'Tutup notifikasi');
+      tutup.textContent = '×';
+      toast.appendChild(tutup);
+      document.body.appendChild(toast);
+
+      var sembunyikan = function () {
+        toast.classList.add('hilang');
+        setTimeout(function () { toast.remove(); }, 450);
+      };
+
+      tutup.addEventListener('click', sembunyikan);
+      setTimeout(sembunyikan, 5000);
+    }
+
+    function feedback(button, berhasil) {
+      var label = button.querySelector('[data-salin-label]');
+      var pesan = berhasil ? 'Kode servis disalin' : 'Gagal menyalin kode servis';
+      if (label) label.textContent = berhasil ? 'Tersalin' : 'Gagal';
+      button.title = pesan;
+      button.setAttribute('aria-label', pesan);
+      notifikasiSalin(berhasil);
+      setTimeout(function () {
+        if (label) label.textContent = 'Salin';
+        button.title = 'Salin kode servis';
+        button.setAttribute('aria-label', 'Salin kode servis');
+      }, 1800);
+    }
+
+    function salinCadangan(button, kode) {
+      var input = document.createElement('textarea');
+      input.value = kode;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+
+      var berhasil = false;
+      try {
+        berhasil = document.execCommand('copy');
+      } catch (error) {
+        berhasil = false;
+      }
+      input.remove();
+      feedback(button, berhasil);
+    }
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-salin-kode]');
+      if (!button) return;
+
+      var kode = button.getAttribute('data-salin-kode');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(kode)
+          .then(function () { feedback(button, true); })
+          .catch(function () { salinCadangan(button, kode); });
+      } else {
+        salinCadangan(button, kode);
+      }
+    });
+  })();
+</script>
 </body>
 </html>

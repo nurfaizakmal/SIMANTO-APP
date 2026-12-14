@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
 nav{background:#1c1c1c;color:#fff;padding:.8rem 1.2rem;display:flex;gap:1rem;align-items:center}
 nav a{color:#fff;text-decoration:none}nav .sp{flex:1}nav form{margin:0}
+.merek-teks{display:inline-flex;align-items:center;gap:.35rem}
 main{max-width:960px;margin:1.5rem auto;padding:0 1rem}
 .card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:1.2rem;margin-bottom:1rem}
 label{display:block;margin:.7rem 0 .25rem;font-weight:600}
@@ -27,7 +28,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:.55rem;border-bottom:1px
 </head>
 <body>
 <nav>
-  <a href="{{ route('home') }}"><strong>🔧 Bengkel Motor</strong></a>
+  <a href="{{ route('home') }}"><strong class="merek-teks">{!! \App\Support\Ikon::svg('wrench', 18) !!} Bengkel Motor</strong></a>
   <span class="sp"></span>
   @auth
     <a href="{{ route('admin.servis.index') }}">Panel</a>

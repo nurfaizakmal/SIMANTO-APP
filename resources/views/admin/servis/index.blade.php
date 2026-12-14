@@ -67,7 +67,7 @@
       @empty
         <tr><td colspan="7">
           <div class="kosong-besar">
-            <span class="em">🔎</span>
+            <span class="em">{!! \App\Support\Ikon::svg('search', 36) !!}</span>
             @if($cari || $statusAktif)Tidak ada motor yang cocok dengan pencarian ini.@else Belum ada motor yang tercatat.@endif
           </div>
         </td></tr>

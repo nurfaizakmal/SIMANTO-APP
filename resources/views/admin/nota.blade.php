@@ -13,7 +13,7 @@ body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;background:#e9ecef;col
 .alat a{background:#555}
 .nota{width:148mm;max-width:100%;margin:1rem auto;background:#fff;padding:10mm;border:1px solid #cfd6db}
 .kop{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:.6rem;margin-bottom:1rem}
-.kop h1{margin:0;font-size:1.4rem}.kop small{color:#555}
+.kop h1{margin:0;font-size:1.4rem;display:flex;align-items:center;gap:.35rem}.kop small{color:#555}
 .kode{text-align:right}.kode b{display:block;font-size:1.35rem;letter-spacing:.06em}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 td{padding:.35rem 0;vertical-align:top;border-bottom:1px dotted #bbb}
@@ -33,7 +33,7 @@ td:first-child{width:34%;color:#555}
 
 <div class="nota">
   <div class="kop">
-    <div><h1>🔧 Bengkel Motor</h1><small>Nota Servis</small></div>
+    <div><h1>{!! \App\Support\Ikon::svg('wrench', 24) !!} Bengkel Motor</h1><small>Nota Servis</small></div>
     <div class="kode"><small>Kode servis</small><b>{{ $servis->kode_servis }}</b></div>
   </div>
 

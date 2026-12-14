@@ -3,9 +3,9 @@
 @section('judul', 'Halo, ' . explode(' ', trim(auth()->user()->name))[0])
 @section('sub', 'Ringkasan motor di bengkel hari ini.')
 @section('aksi')
-  @can('kelola-servis')
+  @if(auth()->user()->role === 'admin')
     <a class="btn" href="{{ route('admin.servis.create') }}">{!! \App\Support\Ikon::svg('plus', 17) !!}Motor Masuk</a>
-  @endcan
+  @endif
 @endsection
 @section('content')
 @if(($resetMenunggu ?? 0) > 0)
@@ -135,7 +135,7 @@
       <span class="lencana-langganan">★ {{ $b->jumlah }}x</span>
     </a>
   @empty
-    <div class="kosong-besar"><span class="em">⭐</span>Belum ada motor langganan.</div>
+    <div class="kosong-besar"><span class="em">{!! \App\Support\Ikon::svg('star', 36) !!}</span>Belum ada motor langganan.</div>
   @endforelse
 </div>
 
